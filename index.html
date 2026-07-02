@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ff9ecb">
+<title>A Question For You 💕</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Decorative animated background (gradient blobs + floating hearts get added here by JS) -->
+<div class="bg-decor" id="bgDecor" aria-hidden="true">
+  <div class="blob blob-pink"></div>
+  <div class="blob blob-blue"></div>
+  <div class="blob blob-purple"></div>
+</div>
+
+<!-- ===== SCREEN 1: LOGIN ===== -->
+<section id="login-screen" class="screen active">
+  <div class="card login-card">
+
+    <div class="css-teddy" aria-hidden="true">
+      <div class="teddy-ear left"></div>
+      <div class="teddy-ear right"></div>
+      <div class="teddy-head">
+        <div class="teddy-eye left"></div>
+        <div class="teddy-eye right"></div>
+        <div class="teddy-snout">
+          <div class="teddy-nose"></div>
+        </div>
+      </div>
+    </div>
+
+    <h1>Login Required <span class="lock">🔒</span></h1>
+    <p class="subtitle">(don't worry — you already have full access to my heart ❤️)</p>
+
+    <form id="loginForm" novalidate>
+      <div class="input-group">
+        <label for="username">👤 Your Name</label>
+        <input type="text" id="username" name="username" placeholder="Type your beautiful name" required autocomplete="off">
+      </div>
+
+      <div class="input-group">
+        <label for="password">🔑 Secret Password</label>
+        <input type="password" id="password" name="password" placeholder="Hint: how much I love you = ∞" required autocomplete="off">
+      </div>
+
+      <button type="submit" class="btn btn-primary">Login 💌</button>
+      <p class="hint">*Psst... literally anything works here, I just wanted an excuse to watch you type ✨</p>
+    </form>
+  </div>
+</section>
+
+<!-- ===== SCREEN 2: THE QUESTION ===== -->
+<section id="proposal-screen" class="screen">
+  <div class="card proposal-card">
+    <h1 class="greeting">Hii, <span id="userName">love</span> 👋💕</h1>
+    <p class="question">Will you be my wife?</p>
+
+    <div class="button-row">
+      <button id="yesBtn" class="btn btn-yes" type="button">Yes 💍</button>
+      <button id="noBtn" class="btn btn-no" type="button">No</button>
+    </div>
+
+    <p id="noCaption" class="caption" aria-live="polite">&nbsp;</p>
+  </div>
+</section>
+
+<!-- ===== SCREEN 3: CELEBRATION ===== -->
+<section id="celebration-screen" class="screen">
+  <div class="card celebration-card">
+    <h1>Yayyy!! 🎉💍</h1>
+    <p>Thank you for saying yes, <span id="celebName">love</span>.<br>I promise to love you more, every single day.</p>
+    <div class="teddy-parade" aria-hidden="true">🧸 💕 🧸 💕 🧸 💕 🧸</div>
+  </div>
+</section>
+
+<script src="script.js" defer></script>
+</body>
+</html>

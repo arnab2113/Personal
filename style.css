@@ -1,0 +1,373 @@
+/* =====================================================
+   Fonts — Fredoka (playful display/UI), Quicksand (body),
+   Dancing Script (romantic accent for THE question)
+===================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Quicksand:wght@400;500;700&family=Dancing+Script:wght@600;700&display=swap');
+
+/* =====================================================
+   Design tokens
+===================================================== */
+:root {
+  --pink-100: #ffe3ef;
+  --pink-300: #ffb0d3;
+  --pink-500: #ff6fa5;
+  --pink-600: #ff4d8f;
+  --blue-100: #dcefff;
+  --blue-300: #a6d4ff;
+  --blue-500: #6fb3ff;
+  --purple-300: #d8b8ff;
+  --text-dark: #4a2545;
+  --white-glass: rgba(255, 255, 255, 0.4);
+  --shadow-color: rgba(120, 60, 110, 0.25);
+}
+
+/* =====================================================
+   Reset
+===================================================== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { height: 100%; overflow-x: hidden; }
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  color: var(--text-dark);
+  min-height: 100vh;
+  background: linear-gradient(-45deg, #ffc3dc, #ffb0d3, #a6d4ff, #bcdcff);
+  background-size: 400% 400%;
+  animation: gradientFlow 14s ease infinite;
+  position: relative;
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* =====================================================
+   Background decoration (gradient blobs + floating hearts)
+===================================================== */
+.bg-decor {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.55;
+  animation: blobFloat 16s ease-in-out infinite;
+}
+
+.blob-pink { width: 340px; height: 340px; background: var(--pink-500); top: -80px; left: -60px; }
+.blob-blue { width: 380px; height: 380px; background: var(--blue-500); bottom: -100px; right: -80px; animation-delay: -5s; }
+.blob-purple { width: 260px; height: 260px; background: var(--purple-300); top: 42%; left: 62%; animation-delay: -9s; }
+
+@keyframes blobFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(40px, -30px) scale(1.1); }
+  66% { transform: translate(-30px, 30px) scale(0.95); }
+}
+
+.ambient-heart {
+  position: fixed;
+  bottom: -40px;
+  z-index: 1;
+  opacity: 0.85;
+  animation: floatUp linear forwards;
+  user-select: none;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0.9; }
+  100% { transform: translateY(-115vh) rotate(360deg); opacity: 0; }
+}
+
+/* =====================================================
+   Screens
+===================================================== */
+.screen {
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  position: relative;
+  z-index: 2;
+}
+
+.screen.active {
+  display: flex;
+  animation: fadeSlideIn 0.7s ease forwards;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =====================================================
+   Card
+===================================================== */
+.card {
+  background: var(--white-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 28px;
+  box-shadow: 0 12px 40px var(--shadow-color);
+  padding: 40px 32px;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  position: relative;
+}
+
+.card h1 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.7rem;
+  margin-bottom: 8px;
+}
+
+.subtitle { font-size: 0.95rem; opacity: 0.8; margin-bottom: 24px; }
+
+/* =====================================================
+   CSS teddy mascot (hand-built with circles, not an emoji)
+===================================================== */
+.css-teddy {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 16px;
+  animation: teddyWobble 3s ease-in-out infinite;
+  user-select: none;
+}
+
+@keyframes teddyWobble {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-4deg); }
+  75% { transform: rotate(4deg); }
+}
+
+.teddy-ear { position: absolute; width: 30px; height: 30px; background: #b47b56; border-radius: 50%; top: -6px; }
+.teddy-ear.left { left: 4px; }
+.teddy-ear.right { right: 4px; }
+.teddy-ear::after {
+  content: '';
+  position: absolute;
+  width: 13px; height: 13px;
+  background: #f3d9c4;
+  border-radius: 50%;
+  top: 8px; left: 8px;
+}
+
+.teddy-head {
+  position: absolute;
+  top: 12px; left: 10px;
+  width: 80px; height: 78px;
+  background: #c68958;
+  border-radius: 50%;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+}
+
+.teddy-eye { position: absolute; width: 7px; height: 7px; background: #3a2416; border-radius: 50%; top: 30px; }
+.teddy-eye.left { left: 20px; }
+.teddy-eye.right { right: 20px; }
+
+.teddy-snout { position: absolute; width: 32px; height: 24px; background: #f3d9c4; border-radius: 50%; bottom: 10px; left: 24px; }
+.teddy-nose { position: absolute; width: 9px; height: 7px; background: #3a2416; border-radius: 50%; top: 3px; left: 11px; }
+
+/* =====================================================
+   Form
+===================================================== */
+.input-group { text-align: left; margin-bottom: 16px; }
+
+.input-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 2px solid rgba(255, 111, 165, 0.3);
+  background: rgba(255, 255, 255, 0.7);
+  font-family: 'Quicksand', sans-serif;
+  font-size: 1rem;
+  color: var(--text-dark);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-group input:focus {
+  border-color: var(--pink-500);
+  box-shadow: 0 0 0 4px rgba(255, 111, 165, 0.2);
+}
+
+.hint { font-size: 0.75rem; opacity: 0.7; margin-top: 12px; line-height: 1.4; }
+
+/* =====================================================
+   Buttons
+===================================================== */
+.btn {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 50px;
+  padding: 14px 30px;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(.34,1.56,.64,1), box-shadow 0.25s ease;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--blue-500);
+  outline-offset: 3px;
+}
+
+.btn-primary {
+  width: 100%;
+  background: linear-gradient(135deg, var(--pink-500), var(--blue-500));
+  color: white;
+  box-shadow: 0 8px 20px rgba(255, 111, 165, 0.4);
+  margin-top: 6px;
+}
+
+.btn-primary:hover { transform: translateY(-2px) scale(1.02); }
+
+.button-row {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+
+.btn-yes {
+  background: linear-gradient(135deg, var(--pink-500), #ff8fc0);
+  color: white;
+  box-shadow: 0 8px 22px rgba(255, 77, 143, 0.5);
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 8px 22px rgba(255, 77, 143, 0.5); }
+  50% { box-shadow: 0 8px 30px rgba(255, 77, 143, 0.8); }
+}
+
+.btn-yes:hover { transform: scale(1.08); }
+
+.btn-no {
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--pink-600);
+  border: 2px solid var(--pink-300);
+  z-index: 700;
+  transition: left 0.35s cubic-bezier(.34,1.56,.64,1),
+              top 0.35s cubic-bezier(.34,1.56,.64,1),
+              transform 0.3s ease;
+}
+
+/* =====================================================
+   Proposal screen
+===================================================== */
+.proposal-card .greeting { font-size: 1.5rem; }
+
+.question {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--pink-600);
+  margin-top: 6px;
+}
+
+.caption {
+  margin-top: 18px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  min-height: 1.4em;
+  color: var(--pink-600);
+}
+
+/* =====================================================
+   Celebration screen
+===================================================== */
+.celebration-card h1 { font-size: 2rem; margin-bottom: 14px; }
+.celebration-card p { font-size: 1.05rem; line-height: 1.6; }
+
+.teddy-parade {
+  margin-top: 22px;
+  font-size: 1.6rem;
+  animation: teddyWobble 2.4s ease-in-out infinite;
+}
+
+/* =====================================================
+   Teddy burst — fired every time "No" is nearly clicked
+===================================================== */
+.teddy-burst {
+  position: fixed;
+  pointer-events: none;
+  z-index: 600;
+  animation: teddyBurst 1s ease-out forwards;
+  user-select: none;
+}
+
+@keyframes teddyBurst {
+  0% { transform: translate(0, 0) scale(0.3) rotate(0deg); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(1) rotate(360deg); opacity: 0; }
+}
+
+/* =====================================================
+   Confetti — celebration screen only
+===================================================== */
+.confetti-piece {
+  position: fixed;
+  top: -20px;
+  z-index: 500;
+  pointer-events: none;
+  animation: confettiFall linear forwards;
+  user-select: none;
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0.9; }
+}
+
+/* =====================================================
+   Responsive
+===================================================== */
+@media (max-width: 480px) {
+  .card { padding: 32px 22px; border-radius: 22px; }
+  .card h1 { font-size: 1.4rem; }
+  .question { font-size: 1.9rem; }
+  .button-row { gap: 12px; }
+  .btn { padding: 12px 22px; font-size: 0.95rem; }
+  .css-teddy { width: 84px; height: 84px; }
+  .teddy-head { width: 68px; height: 66px; }
+}
+
+@media (max-width: 340px) {
+  .button-row { flex-direction: column; align-items: center; }
+}
+
+/* =====================================================
+   Respect reduced-motion preferences
+===================================================== */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
